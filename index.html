@@ -1,0 +1,1278 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TestKIT - Browser-based hardware diagnostics. Test your keyboard, mouse, screen, camera, microphone, speakers, and gamepad locally.">
+  <meta name="theme-color" content="#121417">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <title>TestKIT - Test Everything. Trust Your Device.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- ප්‍රධාන යෙදුම් කව්ලුව -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app" id="app">
+    <!-- මොබයිල් නාවිගේෂන් පසුබිම -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- පැති නාවිගේෂන් තීරුව -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar-header">
+        <a class="brand" href="#dashboard" data-route="dashboard" aria-label="TestKIT home">
+          <span class="brand-mark" aria-hidden="true">
+            <img class="brand-mark-img" src="assets/images/logo.png" alt="" width="32" height="32">
+          </span>
+          <span class="brand-name">Test<span class="brand-accent">KIT</span></span>
+        </a>
+        <button class="icon-btn sidebar-collapse-btn" id="sidebar-collapse-btn" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="sidebar">
+          <i data-lucide="panel-left-close" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary">
+        <p class="nav-section-label">Workspace</p>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-item is-active" href="#dashboard" data-route="dashboard" data-page-title="Dashboard">
+              <i data-lucide="layout-dashboard" aria-hidden="true"></i>
+              <span class="nav-label">Dashboard</span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="nav-section-label">Diagnostics</p>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-item" href="#keyboard" data-route="keyboard" data-page-title="Keyboard Test">
+              <i data-lucide="keyboard" aria-hidden="true"></i>
+              <span class="nav-label">Keyboard Test</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" href="#mouse" data-route="mouse" data-page-title="Mouse Test">
+              <i data-lucide="mouse" aria-hidden="true"></i>
+              <span class="nav-label">Mouse Test</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" href="#screen" data-route="screen" data-page-title="Screen Test">
+              <i data-lucide="monitor" aria-hidden="true"></i>
+              <span class="nav-label">Screen Test</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" href="#camera" data-route="camera" data-page-title="Camera Test">
+              <i data-lucide="camera" aria-hidden="true"></i>
+              <span class="nav-label">Camera Test</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" href="#microphone" data-route="microphone" data-page-title="Microphone Test">
+              <i data-lucide="mic" aria-hidden="true"></i>
+              <span class="nav-label">Microphone Test</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" href="#speaker" data-route="speaker" data-page-title="Speaker Test">
+              <i data-lucide="volume-2" aria-hidden="true"></i>
+              <span class="nav-label">Speaker Test</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" href="#gamepad" data-route="gamepad" data-page-title="Gamepad Test">
+              <i data-lucide="gamepad-2" aria-hidden="true"></i>
+              <span class="nav-label">Gamepad Test</span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="nav-section-label">System</p>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-item" href="#system-info" data-route="system-info" data-page-title="System Information">
+              <i data-lucide="cpu" aria-hidden="true"></i>
+              <span class="nav-label">System Information</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" href="#settings" data-route="settings" data-page-title="Settings">
+              <i data-lucide="settings" aria-hidden="true"></i>
+              <span class="nav-label">Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-note">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div class="sidebar-note-text">
+            <p class="sidebar-note-title">Local only</p>
+            <p class="sidebar-note-sub">No data leaves this browser.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ප්‍රධාන අන්තර්ගත ප්‍රදේශය -->
+    <div class="app-main">
+      <!-- ඉහළ නාවිගේෂන් තීරුව -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+            <i data-lucide="menu" aria-hidden="true"></i>
+          </button>
+          <div class="page-heading">
+            <p class="breadcrumb" id="breadcrumb">
+              <span class="breadcrumb-root">Workspace</span>
+              <span class="breadcrumb-sep" aria-hidden="true">/</span>
+              <span class="breadcrumb-current" id="breadcrumb-current">Dashboard</span>
+            </p>
+            <h1 class="page-title" id="page-title">Dashboard</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-trigger-wrap">
+            <button class="search-trigger" id="search-trigger" aria-label="Open command menu" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
+              <i data-lucide="search" aria-hidden="true"></i>
+              <span class="search-trigger-text">Search tools</span>
+              <span class="search-trigger-kbd" aria-hidden="true">Ctrl K</span>
+            </button>
+          </div>
+
+          <span class="topbar-privacy" title="All checks run locally in your browser">
+            <i data-lucide="shield-check" aria-hidden="true"></i>
+            <span>Local only</span>
+          </span>
+
+          <button class="icon-btn theme-toggle" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false">
+            <i data-lucide="sun" class="icon-sun" aria-hidden="true"></i>
+            <i data-lucide="moon" class="icon-moon" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content" tabindex="-1">
+        <!-- ඩෑෂ්බෝර්ඩ් පිටුව -->
+        <section class="page is-active" id="page-dashboard" data-page="dashboard">
+          <div class="page-intro">
+            <p class="eyebrow">Hardware diagnostics, in your browser</p>
+            <h2 class="page-headline">Know what your device can trust.</h2>
+            <p class="page-lead">Run focused checks on the hardware you rely on. Every test runs locally in this browser &mdash; no uploads, no accounts, no guesswork.</p>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- උපාංග සාරාංශ කාඩ්පත -->
+            <article class="panel panel-device" aria-labelledby="device-overview-title">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-eyebrow">This device</p>
+                  <h3 class="panel-title" id="device-overview-title">Device overview</h3>
+                </div>
+                <span class="status-pill status-pill-neutral" id="device-status-pill">
+                  <span class="status-pill-dot" aria-hidden="true"></span>
+                  <span id="device-status-text">Reading browser data&hellip;</span>
+                </span>
+              </div>
+              <div class="device-overview-body">
+                <div class="device-primary">
+                  <p class="device-platform" id="device-platform">Detecting platform&hellip;</p>
+                  <p class="device-browser" id="device-browser">Detecting browser&hellip;</p>
+                </div>
+                <dl class="device-facts">
+                  <div class="device-fact">
+                    <dt>Screen</dt>
+                    <dd id="device-screen">&mdash;</dd>
+                  </div>
+                  <div class="device-fact">
+                    <dt>Viewport</dt>
+                    <dd id="device-viewport">&mdash;</dd>
+                  </div>
+                  <div class="device-fact">
+                    <dt>CPU threads</dt>
+                    <dd id="device-cpu">&mdash;</dd>
+                  </div>
+                  <div class="device-fact">
+                    <dt>Memory</dt>
+                    <dd id="device-memory">&mdash;</dd>
+                  </div>
+                  <div class="device-fact">
+                    <dt>Touch</dt>
+                    <dd id="device-touch">&mdash;</dd>
+                  </div>
+                  <div class="device-fact">
+                    <dt>Connection</dt>
+                    <dd id="device-connection">&mdash;</dd>
+                  </div>
+                </dl>
+                <p class="device-note">
+                  <i data-lucide="info" aria-hidden="true"></i>
+                  <span>Reported by your browser. Values are indicative, not a hardware certificate.</span>
+                </p>
+              </div>
+            </article>
+
+            <!-- පෞද්ගලිකත්ව කාඩ්පත -->
+            <article class="panel panel-privacy" aria-labelledby="privacy-title">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-eyebrow">Privacy</p>
+                  <h3 class="panel-title" id="privacy-title">Your checks stay here</h3>
+                </div>
+                <span class="privacy-icon" aria-hidden="true">
+                  <i data-lucide="shield-check"></i>
+                </span>
+              </div>
+              <ul class="privacy-list">
+                <li>
+                  <i data-lucide="hard-drive" aria-hidden="true"></i>
+                  <span>Tests run locally in this browser.</span>
+                </li>
+                <li>
+                  <i data-lucide="camera-off" aria-hidden="true"></i>
+                  <span>Camera and microphone input are never uploaded.</span>
+                </li>
+                <li>
+                  <i data-lucide="keyboard-off" aria-hidden="true"></i>
+                  <span>Key presses are never recorded or sent anywhere.</span>
+                </li>
+                <li>
+                  <i data-lucide="eye-off" aria-hidden="true"></i>
+                  <span>No analytics or tracking by default.</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- පරීක්ෂණ කාඩ්පත් කොටස -->
+          <div class="section-block">
+            <div class="section-header">
+              <div>
+                <p class="panel-eyebrow">Diagnostics</p>
+                <h3 class="section-title">Run a check</h3>
+              </div>
+              <p class="section-meta">7 tools available</p>
+            </div>
+            <div class="test-card-grid">
+              <a class="test-card" href="#keyboard" data-route="keyboard">
+                <div class="test-card-top">
+                  <span class="test-card-icon" aria-hidden="true"><i data-lucide="keyboard"></i></span>
+                  <span class="test-card-status">Ready</span>
+                </div>
+                <h4 class="test-card-title">Keyboard</h4>
+                <p class="test-card-desc">Confirm every key registers and releases cleanly.</p>
+                <span class="test-card-cta">Open test <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+              </a>
+
+              <a class="test-card" href="#mouse" data-route="mouse">
+                <div class="test-card-top">
+                  <span class="test-card-icon" aria-hidden="true"><i data-lucide="mouse"></i></span>
+                  <span class="test-card-status">Ready</span>
+                </div>
+                <h4 class="test-card-title">Mouse</h4>
+                <p class="test-card-desc">Check buttons, scroll wheel, and pointer tracking.</p>
+                <span class="test-card-cta">Open test <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+              </a>
+
+              <a class="test-card" href="#screen" data-route="screen">
+                <div class="test-card-top">
+                  <span class="test-card-icon" aria-hidden="true"><i data-lucide="monitor"></i></span>
+                  <span class="test-card-status">Ready</span>
+                </div>
+                <h4 class="test-card-title">Screen</h4>
+                <p class="test-card-desc">Spot dead pixels, color issues, and uniformity problems.</p>
+                <span class="test-card-cta">Open test <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+              </a>
+
+              <a class="test-card" href="#camera" data-route="camera">
+                <div class="test-card-top">
+                  <span class="test-card-icon" aria-hidden="true"><i data-lucide="camera"></i></span>
+                  <span class="test-card-status">Ready</span>
+                </div>
+                <h4 class="test-card-title">Camera</h4>
+                <p class="test-card-desc">Preview your camera feed and confirm it works.</p>
+                <span class="test-card-cta">Open test <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+              </a>
+
+              <a class="test-card" href="#microphone" data-route="microphone">
+                <div class="test-card-top">
+                  <span class="test-card-icon" aria-hidden="true"><i data-lucide="mic"></i></span>
+                  <span class="test-card-status">Ready</span>
+                </div>
+                <h4 class="test-card-title">Microphone</h4>
+                <p class="test-card-desc">Verify input levels and that your mic is heard.</p>
+                <span class="test-card-cta">Open test <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+              </a>
+
+              <a class="test-card" href="#speaker" data-route="speaker">
+                <div class="test-card-top">
+                  <span class="test-card-icon" aria-hidden="true"><i data-lucide="volume-2"></i></span>
+                  <span class="test-card-status">Ready</span>
+                </div>
+                <h4 class="test-card-title">Speaker</h4>
+                <p class="test-card-desc">Play test tones across channels and frequencies.</p>
+                <span class="test-card-cta">Open test <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+              </a>
+
+              <a class="test-card" href="#gamepad" data-route="gamepad">
+                <div class="test-card-top">
+                  <span class="test-card-icon" aria-hidden="true"><i data-lucide="gamepad-2"></i></span>
+                  <span class="test-card-status">Ready</span>
+                </div>
+                <h4 class="test-card-title">Gamepad</h4>
+                <p class="test-card-desc">Detect controllers and test buttons, sticks, and triggers.</p>
+                <span class="test-card-cta">Open test <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+              </a>
+            </div>
+          </div>
+
+          <!-- මෑත ක්‍රියාකාරකම් සහ ඉක්මන් ප්‍රවේශය -->
+          <div class="dashboard-grid dashboard-grid-secondary">
+            <article class="panel" aria-labelledby="recent-activity-title">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-eyebrow">History <span class="activity-count" id="activity-count">Local only</span></p>
+                  <h3 class="panel-title" id="recent-activity-title">Recent activity</h3>
+                </div>
+                <button class="btn btn-secondary btn-small" type="button" id="clear-activity-btn" disabled>Clear</button>
+              </div>
+              <div id="recent-activity-root">
+                <div class="empty-state" id="recent-activity-empty">
+                  <span class="empty-state-icon" aria-hidden="true"><i data-lucide="history"></i></span>
+                  <p class="empty-state-title">No tests run yet</p>
+                  <p class="empty-state-text">When you run a check, a local summary will appear here. Nothing is saved to a server.</p>
+                  <button class="btn btn-secondary" type="button" data-route="keyboard">
+                    <span>Start with keyboard</span>
+                    <i data-lucide="arrow-right" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <ul class="activity-list" id="recent-activity-list" aria-live="polite"></ul>
+              </div>
+            </article>
+
+            <article class="panel" aria-labelledby="quick-access-title">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-eyebrow">Shortcuts</p>
+                  <h3 class="panel-title" id="quick-access-title">Quick access</h3>
+                </div>
+              </div>
+              <div class="quick-access-list">
+                <button class="quick-access-item" type="button" data-route="keyboard">
+                  <span class="quick-access-icon" aria-hidden="true"><i data-lucide="keyboard"></i></span>
+                  <span class="quick-access-body">
+                    <span class="quick-access-title">Test a keyboard</span>
+                    <span class="quick-access-desc">Check for stuck or dead keys</span>
+                  </span>
+                  <i data-lucide="chevron-right" class="quick-access-arrow" aria-hidden="true"></i>
+                </button>
+                <button class="quick-access-item" type="button" data-route="screen">
+                  <span class="quick-access-icon" aria-hidden="true"><i data-lucide="monitor"></i></span>
+                  <span class="quick-access-body">
+                    <span class="quick-access-title">Inspect your screen</span>
+                    <span class="quick-access-desc">Look for dead pixels and banding</span>
+                  </span>
+                  <i data-lucide="chevron-right" class="quick-access-arrow" aria-hidden="true"></i>
+                </button>
+                <button class="quick-access-item" type="button" data-route="camera">
+                  <span class="quick-access-icon" aria-hidden="true"><i data-lucide="camera"></i></span>
+                  <span class="quick-access-body">
+                    <span class="quick-access-title">Check your camera</span>
+                    <span class="quick-access-desc">Confirm the feed before a call</span>
+                  </span>
+                  <i data-lucide="chevron-right" class="quick-access-arrow" aria-hidden="true"></i>
+                </button>
+                <button class="quick-access-item" type="button" data-route="system-info">
+                  <span class="quick-access-icon" aria-hidden="true"><i data-lucide="cpu"></i></span>
+                  <span class="quick-access-body">
+                    <span class="quick-access-title">View system info</span>
+                    <span class="quick-access-desc">See what this browser reports</span>
+                  </span>
+                  <i data-lucide="chevron-right" class="quick-access-arrow" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <!-- යතුරුපුවරු පරීක්ෂණ පිටුව -->
+        <!-- ==================== KEYBOARD TEST PAGE ==================== -->
+        <section id="page-keyboard" class="page" data-page="keyboard">
+          <div class="page-header">
+            <p class="eyebrow">Diagnostic</p>
+            <h2 class="page-headline">Keyboard test</h2>
+            <p class="page-lead">Press keys on your physical keyboard. Matching keys light up on the on-screen board. Everything stays in this browser.</p>
+          </div>
+
+          <div class="test-layout test-layout-keyboard" id="keyboard-layout">
+            <div class="panel test-workspace keyboard-workspace" id="keyboard-workspace">
+              <div class="panel-header keyboard-workspace-header">
+                <div class="keyboard-title-block">
+                  <p class="panel-eyebrow">Workspace</p>
+                  <h3 class="panel-title">Full-size keyboard</h3>
+                  <p class="keyboard-test-meta" aria-label="Layout">
+                    <span>104-key layout</span>
+                    <span class="keyboard-meta-sep" aria-hidden="true">/</span>
+                    <span>Local session only</span>
+                  </p>
+                </div>
+                <div class="keyboard-status-cluster">
+                  <span class="status-pill status-pill-neutral" id="keyboard-status-pill"><span class="status-pill-dot" aria-hidden="true"></span><span id="keyboard-status-text">Ready</span></span>
+                  <div class="keyboard-inline-stat" aria-label="Tested keys">
+                    <span class="keyboard-inline-stat-label">Tested</span>
+                    <span class="keyboard-inline-stat-value" id="keyboard-count">0 / 104</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="keyboard-toolbar">
+                <div class="keyboard-toolbar-actions">
+                  <button class="btn btn-primary" type="button" id="keyboard-start-btn">Start Test</button>
+                  <button class="btn btn-secondary" type="button" id="keyboard-end-btn" disabled>End Test</button>
+                  <button class="btn btn-secondary" type="button" id="keyboard-reset-btn">Reset</button>
+                  <button class="btn btn-ghost" type="button" id="keyboard-fullscreen-btn" aria-pressed="false" aria-label="Toggle fullscreen">
+                    <i data-lucide="maximize" class="btn-icon" aria-hidden="true"></i>
+                    <span class="btn-label">Fullscreen</span>
+                  </button>
+                </div>
+                <p class="keyboard-hint" id="keyboard-hint">Click Start Test, then press keys on your physical keyboard. On-screen tap marks a key during an active session.</p>
+              </div>
+
+              <div class="keyboard-progress-wrap" aria-label="Keyboard test progress">
+                <div class="keyboard-progress-head">
+                  <span class="keyboard-progress-label">Progress</span>
+                  <span class="keyboard-progress-text" id="keyboard-progress-text">0 / 104 keys tested (0%)</span>
+                </div>
+                <div class="keyboard-progress-track" role="progressbar" aria-label="Keys tested" aria-valuemin="0" aria-valuemax="104" aria-valuenow="0" id="keyboard-progressbar">
+                  <div class="keyboard-progress-fill" id="keyboard-progress-fill" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="keyboard-session-summary" id="keyboard-session-summary" aria-live="polite">
+                <div class="keyboard-summary-item">
+                  <span class="keyboard-summary-label">Last detected</span>
+                  <span class="keyboard-summary-value" id="keyboard-last">-</span>
+                </div>
+                <div class="keyboard-summary-item">
+                  <span class="keyboard-summary-label">Last event</span>
+                  <span class="keyboard-summary-value keyboard-summary-value-mono" id="keyboard-last-detail">No key detected yet.</span>
+                </div>
+                <div class="keyboard-summary-item">
+                  <span class="keyboard-summary-label">Session</span>
+                  <span class="keyboard-summary-value" id="keyboard-session-state">Idle</span>
+                </div>
+              </div>
+
+              <p class="keyboard-touch-note" id="keyboard-touch-note" role="note">
+                <i data-lucide="info" class="keyboard-touch-note-icon" aria-hidden="true"></i>
+                <span>Touchscreen only? Tap a key to mark it during an active session. A physical keyboard gives real input detection.</span>
+              </p>
+
+              <div class="keyboard-visualizer-shell">
+                <div class="keyboard-visualizer key-visualizer-full" id="keyboard-visualizer" aria-label="Full-size keyboard visualizer" role="group">
+                  <div class="keyboard-block keyboard-block-main">
+                    <div class="key-row">
+                      <span class="keycap" data-key-code="Escape" data-key-label="Esc" role="button" tabindex="0" aria-label="Escape key" aria-pressed="false"><span class="keycap-label">Esc</span></span>
+                      <span class="keycap-spacer" aria-hidden="true"></span>
+                      <span class="keycap" data-key-code="F1" data-key-label="F1" role="button" tabindex="0" aria-label="F1 key" aria-pressed="false"><span class="keycap-label">F1</span></span>
+                      <span class="keycap" data-key-code="F2" data-key-label="F2" role="button" tabindex="0" aria-label="F2 key" aria-pressed="false"><span class="keycap-label">F2</span></span>
+                      <span class="keycap" data-key-code="F3" data-key-label="F3" role="button" tabindex="0" aria-label="F3 key" aria-pressed="false"><span class="keycap-label">F3</span></span>
+                      <span class="keycap" data-key-code="F4" data-key-label="F4" role="button" tabindex="0" aria-label="F4 key" aria-pressed="false"><span class="keycap-label">F4</span></span>
+                      <span class="keycap-spacer keycap-spacer-sm" aria-hidden="true"></span>
+                      <span class="keycap" data-key-code="F5" data-key-label="F5" role="button" tabindex="0" aria-label="F5 key" aria-pressed="false"><span class="keycap-label">F5</span></span>
+                      <span class="keycap" data-key-code="F6" data-key-label="F6" role="button" tabindex="0" aria-label="F6 key" aria-pressed="false"><span class="keycap-label">F6</span></span>
+                      <span class="keycap" data-key-code="F7" data-key-label="F7" role="button" tabindex="0" aria-label="F7 key" aria-pressed="false"><span class="keycap-label">F7</span></span>
+                      <span class="keycap" data-key-code="F8" data-key-label="F8" role="button" tabindex="0" aria-label="F8 key" aria-pressed="false"><span class="keycap-label">F8</span></span>
+                      <span class="keycap-spacer keycap-spacer-sm" aria-hidden="true"></span>
+                      <span class="keycap" data-key-code="F9" data-key-label="F9" role="button" tabindex="0" aria-label="F9 key" aria-pressed="false"><span class="keycap-label">F9</span></span>
+                      <span class="keycap" data-key-code="F10" data-key-label="F10" role="button" tabindex="0" aria-label="F10 key" aria-pressed="false"><span class="keycap-label">F10</span></span>
+                      <span class="keycap" data-key-code="F11" data-key-label="F11" role="button" tabindex="0" aria-label="F11 key" aria-pressed="false"><span class="keycap-label">F11</span></span>
+                      <span class="keycap" data-key-code="F12" data-key-label="F12" role="button" tabindex="0" aria-label="F12 key" aria-pressed="false"><span class="keycap-label">F12</span></span>
+                    </div>
+                    <div class="key-row">
+                      <span class="keycap" data-key-code="Backquote" data-key-label="`" role="button" tabindex="0" aria-label="Backquote key" aria-pressed="false"><span class="keycap-label">`</span></span>
+                      <span class="keycap" data-key-code="Digit1" data-key-label="1" role="button" tabindex="0" aria-label="Digit 1 key" aria-pressed="false"><span class="keycap-label">1</span></span>
+                      <span class="keycap" data-key-code="Digit2" data-key-label="2" role="button" tabindex="0" aria-label="Digit 2 key" aria-pressed="false"><span class="keycap-label">2</span></span>
+                      <span class="keycap" data-key-code="Digit3" data-key-label="3" role="button" tabindex="0" aria-label="Digit 3 key" aria-pressed="false"><span class="keycap-label">3</span></span>
+                      <span class="keycap" data-key-code="Digit4" data-key-label="4" role="button" tabindex="0" aria-label="Digit 4 key" aria-pressed="false"><span class="keycap-label">4</span></span>
+                      <span class="keycap" data-key-code="Digit5" data-key-label="5" role="button" tabindex="0" aria-label="Digit 5 key" aria-pressed="false"><span class="keycap-label">5</span></span>
+                      <span class="keycap" data-key-code="Digit6" data-key-label="6" role="button" tabindex="0" aria-label="Digit 6 key" aria-pressed="false"><span class="keycap-label">6</span></span>
+                      <span class="keycap" data-key-code="Digit7" data-key-label="7" role="button" tabindex="0" aria-label="Digit 7 key" aria-pressed="false"><span class="keycap-label">7</span></span>
+                      <span class="keycap" data-key-code="Digit8" data-key-label="8" role="button" tabindex="0" aria-label="Digit 8 key" aria-pressed="false"><span class="keycap-label">8</span></span>
+                      <span class="keycap" data-key-code="Digit9" data-key-label="9" role="button" tabindex="0" aria-label="Digit 9 key" aria-pressed="false"><span class="keycap-label">9</span></span>
+                      <span class="keycap" data-key-code="Digit0" data-key-label="0" role="button" tabindex="0" aria-label="Digit 0 key" aria-pressed="false"><span class="keycap-label">0</span></span>
+                      <span class="keycap" data-key-code="Minus" data-key-label="-" role="button" tabindex="0" aria-label="Minus key" aria-pressed="false"><span class="keycap-label">-</span></span>
+                      <span class="keycap" data-key-code="Equal" data-key-label="=" role="button" tabindex="0" aria-label="Equal key" aria-pressed="false"><span class="keycap-label">=</span></span>
+                      <span class="keycap keycap-wide keycap-backspace" data-key-code="Backspace" data-key-label="Backspace" role="button" tabindex="0" aria-label="Backspace key" aria-pressed="false"><span class="keycap-label">Backspace</span></span>
+                    </div>
+                    <div class="key-row">
+                      <span class="keycap keycap-wide keycap-tab" data-key-code="Tab" data-key-label="Tab" role="button" tabindex="0" aria-label="Tab key" aria-pressed="false"><span class="keycap-label">Tab</span></span>
+                      <span class="keycap" data-key-code="KeyQ" data-key-label="Q" role="button" tabindex="0" aria-label="Q key" aria-pressed="false"><span class="keycap-label">Q</span></span>
+                      <span class="keycap" data-key-code="KeyW" data-key-label="W" role="button" tabindex="0" aria-label="W key" aria-pressed="false"><span class="keycap-label">W</span></span>
+                      <span class="keycap" data-key-code="KeyE" data-key-label="E" role="button" tabindex="0" aria-label="E key" aria-pressed="false"><span class="keycap-label">E</span></span>
+                      <span class="keycap" data-key-code="KeyR" data-key-label="R" role="button" tabindex="0" aria-label="R key" aria-pressed="false"><span class="keycap-label">R</span></span>
+                      <span class="keycap" data-key-code="KeyT" data-key-label="T" role="button" tabindex="0" aria-label="T key" aria-pressed="false"><span class="keycap-label">T</span></span>
+                      <span class="keycap" data-key-code="KeyY" data-key-label="Y" role="button" tabindex="0" aria-label="Y key" aria-pressed="false"><span class="keycap-label">Y</span></span>
+                      <span class="keycap" data-key-code="KeyU" data-key-label="U" role="button" tabindex="0" aria-label="U key" aria-pressed="false"><span class="keycap-label">U</span></span>
+                      <span class="keycap" data-key-code="KeyI" data-key-label="I" role="button" tabindex="0" aria-label="I key" aria-pressed="false"><span class="keycap-label">I</span></span>
+                      <span class="keycap" data-key-code="KeyO" data-key-label="O" role="button" tabindex="0" aria-label="O key" aria-pressed="false"><span class="keycap-label">O</span></span>
+                      <span class="keycap" data-key-code="KeyP" data-key-label="P" role="button" tabindex="0" aria-label="P key" aria-pressed="false"><span class="keycap-label">P</span></span>
+                      <span class="keycap" data-key-code="BracketLeft" data-key-label="[" role="button" tabindex="0" aria-label="Left bracket key" aria-pressed="false"><span class="keycap-label">[</span></span>
+                      <span class="keycap" data-key-code="BracketRight" data-key-label="]" role="button" tabindex="0" aria-label="Right bracket key" aria-pressed="false"><span class="keycap-label">]</span></span>
+                      <span class="keycap keycap-wide keycap-backslash" data-key-code="Backslash" data-key-label="\" role="button" tabindex="0" aria-label="Backslash key" aria-pressed="false"><span class="keycap-label">\</span></span>
+                    </div>
+                    <div class="key-row">
+                      <span class="keycap keycap-wide keycap-caps" data-key-code="CapsLock" data-key-label="Caps" role="button" tabindex="0" aria-label="Caps Lock key" aria-pressed="false"><span class="keycap-label">Caps</span></span>
+                      <span class="keycap" data-key-code="KeyA" data-key-label="A" role="button" tabindex="0" aria-label="A key" aria-pressed="false"><span class="keycap-label">A</span></span>
+                      <span class="keycap" data-key-code="KeyS" data-key-label="S" role="button" tabindex="0" aria-label="S key" aria-pressed="false"><span class="keycap-label">S</span></span>
+                      <span class="keycap" data-key-code="KeyD" data-key-label="D" role="button" tabindex="0" aria-label="D key" aria-pressed="false"><span class="keycap-label">D</span></span>
+                      <span class="keycap" data-key-code="KeyF" data-key-label="F" role="button" tabindex="0" aria-label="F key" aria-pressed="false"><span class="keycap-label">F</span></span>
+                      <span class="keycap" data-key-code="KeyG" data-key-label="G" role="button" tabindex="0" aria-label="G key" aria-pressed="false"><span class="keycap-label">G</span></span>
+                      <span class="keycap" data-key-code="KeyH" data-key-label="H" role="button" tabindex="0" aria-label="H key" aria-pressed="false"><span class="keycap-label">H</span></span>
+                      <span class="keycap" data-key-code="KeyJ" data-key-label="J" role="button" tabindex="0" aria-label="J key" aria-pressed="false"><span class="keycap-label">J</span></span>
+                      <span class="keycap" data-key-code="KeyK" data-key-label="K" role="button" tabindex="0" aria-label="K key" aria-pressed="false"><span class="keycap-label">K</span></span>
+                      <span class="keycap" data-key-code="KeyL" data-key-label="L" role="button" tabindex="0" aria-label="L key" aria-pressed="false"><span class="keycap-label">L</span></span>
+                      <span class="keycap" data-key-code="Semicolon" data-key-label=";" role="button" tabindex="0" aria-label="Semicolon key" aria-pressed="false"><span class="keycap-label">;</span></span>
+                      <span class="keycap" data-key-code="Quote" data-key-label="'" role="button" tabindex="0" aria-label="Quote key" aria-pressed="false"><span class="keycap-label">'</span></span>
+                      <span class="keycap keycap-wide keycap-enter" data-key-code="Enter" data-key-label="Enter" role="button" tabindex="0" aria-label="Enter key" aria-pressed="false"><span class="keycap-label">Enter</span></span>
+                    </div>
+                    <div class="key-row">
+                      <span class="keycap keycap-wide keycap-shift-left" data-key-code="ShiftLeft" data-key-label="Shift" role="button" tabindex="0" aria-label="Left Shift key" aria-pressed="false"><span class="keycap-label">Shift</span></span>
+                      <span class="keycap" data-key-code="KeyZ" data-key-label="Z" role="button" tabindex="0" aria-label="Z key" aria-pressed="false"><span class="keycap-label">Z</span></span>
+                      <span class="keycap" data-key-code="KeyX" data-key-label="X" role="button" tabindex="0" aria-label="X key" aria-pressed="false"><span class="keycap-label">X</span></span>
+                      <span class="keycap" data-key-code="KeyC" data-key-label="C" role="button" tabindex="0" aria-label="C key" aria-pressed="false"><span class="keycap-label">C</span></span>
+                      <span class="keycap" data-key-code="KeyV" data-key-label="V" role="button" tabindex="0" aria-label="V key" aria-pressed="false"><span class="keycap-label">V</span></span>
+                      <span class="keycap" data-key-code="KeyB" data-key-label="B" role="button" tabindex="0" aria-label="B key" aria-pressed="false"><span class="keycap-label">B</span></span>
+                      <span class="keycap" data-key-code="KeyN" data-key-label="N" role="button" tabindex="0" aria-label="N key" aria-pressed="false"><span class="keycap-label">N</span></span>
+                      <span class="keycap" data-key-code="KeyM" data-key-label="M" role="button" tabindex="0" aria-label="M key" aria-pressed="false"><span class="keycap-label">M</span></span>
+                      <span class="keycap" data-key-code="Comma" data-key-label="," role="button" tabindex="0" aria-label="Comma key" aria-pressed="false"><span class="keycap-label">,</span></span>
+                      <span class="keycap" data-key-code="Period" data-key-label="." role="button" tabindex="0" aria-label="Period key" aria-pressed="false"><span class="keycap-label">.</span></span>
+                      <span class="keycap" data-key-code="Slash" data-key-label="/" role="button" tabindex="0" aria-label="Slash key" aria-pressed="false"><span class="keycap-label">/</span></span>
+                      <span class="keycap keycap-wide keycap-shift-right" data-key-code="ShiftRight" data-key-label="Shift" role="button" tabindex="0" aria-label="Right Shift key" aria-pressed="false"><span class="keycap-label">Shift</span></span>
+                    </div>
+                    <div class="key-row">
+                      <span class="keycap keycap-ctrl" data-key-code="ControlLeft" data-key-label="Ctrl" role="button" tabindex="0" aria-label="Left Control key" aria-pressed="false"><span class="keycap-label">Ctrl</span></span>
+                      <span class="keycap keycap-win" data-key-code="MetaLeft" data-key-label="Win" role="button" tabindex="0" aria-label="Left Meta key" aria-pressed="false"><span class="keycap-label">Win</span></span>
+                      <span class="keycap keycap-alt" data-key-code="AltLeft" data-key-label="Alt" role="button" tabindex="0" aria-label="Left Alt key" aria-pressed="false"><span class="keycap-label">Alt</span></span>
+                      <span class="keycap keycap-space" data-key-code="Space" data-key-label="Space" role="button" tabindex="0" aria-label="Space key" aria-pressed="false"><span class="keycap-label">Space</span></span>
+                      <span class="keycap keycap-alt" data-key-code="AltRight" data-key-label="Alt" role="button" tabindex="0" aria-label="Right Alt key" aria-pressed="false"><span class="keycap-label">Alt</span></span>
+                      <span class="keycap keycap-win" data-key-code="MetaRight" data-key-label="Win" role="button" tabindex="0" aria-label="Right Meta key" aria-pressed="false"><span class="keycap-label">Win</span></span>
+                      <span class="keycap keycap-menu" data-key-code="ContextMenu" data-key-label="Menu" role="button" tabindex="0" aria-label="Context Menu key" aria-pressed="false"><span class="keycap-label">Menu</span></span>
+                      <span class="keycap keycap-ctrl" data-key-code="ControlRight" data-key-label="Ctrl" role="button" tabindex="0" aria-label="Right Control key" aria-pressed="false"><span class="keycap-label">Ctrl</span></span>
+                    </div>
+                  </div>
+
+                  <div class="keyboard-block keyboard-block-nav">
+                    <div class="key-row">
+                      <span class="keycap" data-key-code="PrintScreen" data-key-label="PrtSc" role="button" tabindex="0" aria-label="Print Screen key" aria-pressed="false"><span class="keycap-label">PrtSc</span></span>
+                      <span class="keycap" data-key-code="ScrollLock" data-key-label="ScrLk" role="button" tabindex="0" aria-label="Scroll Lock key" aria-pressed="false"><span class="keycap-label">ScrLk</span></span>
+                      <span class="keycap" data-key-code="Pause" data-key-label="Pause" role="button" tabindex="0" aria-label="Pause key" aria-pressed="false"><span class="keycap-label">Pause</span></span>
+                    </div>
+                    <div class="key-row">
+                      <span class="keycap" data-key-code="Insert" data-key-label="Ins" role="button" tabindex="0" aria-label="Insert key" aria-pressed="false"><span class="keycap-label">Ins</span></span>
+                      <span class="keycap" data-key-code="Home" data-key-label="Home" role="button" tabindex="0" aria-label="Home key" aria-pressed="false"><span class="keycap-label">Home</span></span>
+                      <span class="keycap" data-key-code="PageUp" data-key-label="PgUp" role="button" tabindex="0" aria-label="Page Up key" aria-pressed="false"><span class="keycap-label">PgUp</span></span>
+                    </div>
+                    <div class="key-row">
+                      <span class="keycap" data-key-code="Delete" data-key-label="Del" role="button" tabindex="0" aria-label="Delete key" aria-pressed="false"><span class="keycap-label">Del</span></span>
+                      <span class="keycap" data-key-code="End" data-key-label="End" role="button" tabindex="0" aria-label="End key" aria-pressed="false"><span class="keycap-label">End</span></span>
+                      <span class="keycap" data-key-code="PageDown" data-key-label="PgDn" role="button" tabindex="0" aria-label="Page Down key" aria-pressed="false"><span class="keycap-label">PgDn</span></span>
+                    </div>
+                    <div class="key-row key-row-spacer" aria-hidden="true"></div>
+                    <div class="key-row key-row-center">
+                      <span class="keycap" data-key-code="ArrowUp" data-key-label="Up" role="button" tabindex="0" aria-label="Arrow Up key" aria-pressed="false"><span class="keycap-label">↑</span></span>
+                    </div>
+                    <div class="key-row key-row-center">
+                      <span class="keycap" data-key-code="ArrowLeft" data-key-label="Left" role="button" tabindex="0" aria-label="Arrow Left key" aria-pressed="false"><span class="keycap-label">←</span></span>
+                      <span class="keycap" data-key-code="ArrowDown" data-key-label="Down" role="button" tabindex="0" aria-label="Arrow Down key" aria-pressed="false"><span class="keycap-label">↓</span></span>
+                      <span class="keycap" data-key-code="ArrowRight" data-key-label="Right" role="button" tabindex="0" aria-label="Arrow Right key" aria-pressed="false"><span class="keycap-label">→</span></span>
+                    </div>
+                  </div>
+
+                  <div class="keyboard-block keyboard-block-numpad">
+                    <div class="key-row key-row-numpad-indicators" aria-hidden="true">
+                      <span class="numpad-indicator">Num</span>
+                      <span class="numpad-indicator"></span>
+                      <span class="numpad-indicator"></span>
+                      <span class="numpad-indicator"></span>
+                    </div>
+                    <div class="key-row">
+                      <span class="keycap" data-key-code="NumLock" data-key-label="Num" role="button" tabindex="0" aria-label="Num Lock key" aria-pressed="false"><span class="keycap-label">Num</span></span>
+                      <span class="keycap" data-key-code="NumpadDivide" data-key-label="/" role="button" tabindex="0" aria-label="Numpad Divide key" aria-pressed="false"><span class="keycap-label">/</span></span>
+                      <span class="keycap" data-key-code="NumpadMultiply" data-key-label="*" role="button" tabindex="0" aria-label="Numpad Multiply key" aria-pressed="false"><span class="keycap-label">*</span></span>
+                      <span class="keycap" data-key-code="NumpadSubtract" data-key-label="-" role="button" tabindex="0" aria-label="Numpad Subtract key" aria-pressed="false"><span class="keycap-label">-</span></span>
+                    </div>
+                    <div class="key-row">
+                      <span class="keycap" data-key-code="Numpad7" data-key-label="7" role="button" tabindex="0" aria-label="Numpad 7 key" aria-pressed="false"><span class="keycap-label">7</span></span>
+                      <span class="keycap" data-key-code="Numpad8" data-key-label="8" role="button" tabindex="0" aria-label="Numpad 8 key" aria-pressed="false"><span class="keycap-label">8</span></span>
+                      <span class="keycap" data-key-code="Numpad9" data-key-label="9" role="button" tabindex="0" aria-label="Numpad 9 key" aria-pressed="false"><span class="keycap-label">9</span></span>
+                      <span class="keycap keycap-tall" data-key-code="NumpadAdd" data-key-label="+" role="button" tabindex="0" aria-label="Numpad Add key" aria-pressed="false"><span class="keycap-label">+</span></span>
+                    </div>
+                    <div class="key-row">
+                      <span class="keycap" data-key-code="Numpad4" data-key-label="4" role="button" tabindex="0" aria-label="Numpad 4 key" aria-pressed="false"><span class="keycap-label">4</span></span>
+                      <span class="keycap" data-key-code="Numpad5" data-key-label="5" role="button" tabindex="0" aria-label="Numpad 5 key" aria-pressed="false"><span class="keycap-label">5</span></span>
+                      <span class="keycap" data-key-code="Numpad6" data-key-label="6" role="button" tabindex="0" aria-label="Numpad 6 key" aria-pressed="false"><span class="keycap-label">6</span></span>
+                      <span class="keycap keycap-ghost" aria-hidden="true"></span>
+                    </div>
+                    <div class="key-row">
+                      <span class="keycap" data-key-code="Numpad1" data-key-label="1" role="button" tabindex="0" aria-label="Numpad 1 key" aria-pressed="false"><span class="keycap-label">1</span></span>
+                      <span class="keycap" data-key-code="Numpad2" data-key-label="2" role="button" tabindex="0" aria-label="Numpad 2 key" aria-pressed="false"><span class="keycap-label">2</span></span>
+                      <span class="keycap" data-key-code="Numpad3" data-key-label="3" role="button" tabindex="0" aria-label="Numpad 3 key" aria-pressed="false"><span class="keycap-label">3</span></span>
+                      <span class="keycap keycap-tall" data-key-code="NumpadEnter" data-key-label="Enter" role="button" tabindex="0" aria-label="Numpad Enter key" aria-pressed="false"><span class="keycap-label">Enter</span></span>
+                    </div>
+                    <div class="key-row">
+                      <span class="keycap keycap-wide keycap-numpad-zero" data-key-code="Numpad0" data-key-label="0" role="button" tabindex="0" aria-label="Numpad 0 key" aria-pressed="false"><span class="keycap-label">0</span></span>
+                      <span class="keycap" data-key-code="NumpadDecimal" data-key-label="." role="button" tabindex="0" aria-label="Numpad Decimal key" aria-pressed="false"><span class="keycap-label">.</span></span>
+                      <span class="keycap keycap-ghost" aria-hidden="true"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="keyboard-completion" id="keyboard-completion" role="status" aria-live="polite" hidden>
+                <div class="keyboard-completion-icon" aria-hidden="true"><i data-lucide="check-circle-2"></i></div>
+                <div class="keyboard-completion-body">
+                  <p class="keyboard-completion-title" id="keyboard-completion-title">Test complete</p>
+                  <p class="keyboard-completion-text" id="keyboard-completion-text">All supported on-screen keys were detected during this session.</p>
+                </div>
+              </div>
+
+              <p class="keyboard-stuck-hint" id="keyboard-stuck-hint" role="status" hidden>A key may be stuck or its release event was missed. Press the key again or reset the test.</p>
+
+              <div class="keyboard-log-grid">
+                <div class="keyboard-log-wrap">
+                  <p class="keyboard-log-label">Pressed now</p>
+                  <p class="keyboard-log" id="keyboard-log" aria-live="polite">No keys pressed right now.</p>
+                </div>
+                <div class="keyboard-log-wrap">
+                  <p class="keyboard-log-label">Recent events (local only)</p>
+                  <ul class="keyboard-event-log" id="keyboard-event-log" aria-live="polite" aria-label="Recent key events"></ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel panel-info test-side-panel keyboard-side-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-eyebrow">Session</p>
+                  <h3 class="panel-title">Live details</h3>
+                </div>
+              </div>
+              <div class="panel-body">
+                <dl class="status-list">
+                  <div class="status-row"><dt>Session state</dt><dd id="keyboard-state">Idle</dd></div>
+                  <div class="status-row"><dt>Tested keys</dt><dd id="keyboard-count-side">0 / 104</dd></div>
+                  <div class="status-row"><dt>Completion</dt><dd id="keyboard-percent">0%</dd></div>
+                  <div class="status-row"><dt>Untested keys</dt><dd id="keyboard-remaining">104</dd></div>
+                  <div class="status-row"><dt>Key down events</dt><dd id="keyboard-press-count">0</dd></div>
+                  <div class="status-row"><dt>Key up events</dt><dd id="keyboard-release-count">0</dd></div>
+                  <div class="status-row"><dt>Last key</dt><dd id="keyboard-last-side">-</dd></div>
+                </dl>
+                <div class="panel-divider"></div>
+                <p class="panel-note" id="keyboard-detail">No key detected yet. Start the test and press any key on your physical keyboard.</p>
+                <div class="panel-divider"></div>
+                <p class="panel-note">Result note: this test confirms browser-detected key input for this session. It does not prove every hardware switch is perfect.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-mouse" data-page="mouse">
+          <div class="page-header">
+            <p class="eyebrow">Diagnostic</p>
+            <h2 class="page-headline">Mouse test</h2>
+            <p class="page-lead">Check buttons, double-clicks, scroll wheel, and pointer movement.</p>
+          </div>
+          <div class="test-layout">
+            <div class="panel test-workspace">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-eyebrow">Workspace</p>
+                  <h3 class="panel-title">Pointer area</h3>
+                </div>
+                <span class="status-pill status-pill-neutral" id="mouse-status-pill"><span class="status-pill-dot" aria-hidden="true"></span><span id="mouse-status-text">Not started</span></span>
+              </div>
+              <div class="mouse-workspace">
+                <div class="keyboard-toolbar">
+                  <button class="btn btn-primary" type="button" id="mouse-start-btn" aria-pressed="false">Start listening</button>
+                  <button class="btn btn-secondary" type="button" id="mouse-reset-btn">Reset</button>
+                  <p class="keyboard-hint" id="mouse-hint">Click "Start listening", then use your mouse in the area.</p>
+                </div>
+                <div class="mouse-indicators" aria-label="Mouse button indicators">
+                  <div class="mouse-indicator" data-mouse-btn="left"><span class="mouse-indicator-label">Left</span><span class="mouse-indicator-count" id="mouse-left">0</span></div>
+                  <div class="mouse-indicator" data-mouse-btn="middle"><span class="mouse-indicator-label">Middle</span><span class="mouse-indicator-count" id="mouse-middle">0</span></div>
+                  <div class="mouse-indicator" data-mouse-btn="right"><span class="mouse-indicator-label">Right</span><span class="mouse-indicator-count" id="mouse-right">0</span></div>
+                  <div class="mouse-indicator" data-mouse-btn="double"><span class="mouse-indicator-label">Double click</span><span class="mouse-indicator-count" id="mouse-double">0</span></div>
+                  <div class="mouse-indicator" data-mouse-btn="wheel"><span class="mouse-indicator-label">Scroll</span><span class="mouse-indicator-count" id="mouse-wheel">0</span></div>
+                </div>
+                <div class="mouse-area" id="mouse-area" aria-label="Mouse tracking area">
+                  <canvas class="mouse-trail" id="mouse-trail" aria-hidden="true"></canvas>
+                  <div class="mouse-area-inner">
+                    <p class="mouse-area-label">Move, click, double-click, and scroll here</p>
+                    <p class="mouse-coords" id="mouse-coords">Move pointer inside the area.</p>
+                  </div>
+                  <span class="mouse-dot" id="mouse-dot" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+            <div class="test-side">
+              <div class="panel">
+                <div class="panel-header"><div><p class="panel-eyebrow">Status</p><h3 class="panel-title">Session</h3></div></div>
+                <dl class="status-list">
+                  <div class="status-row"><dt>Test state</dt><dd id="mouse-state">Not started</dd></div>
+                  <div class="status-row"><dt>Last action</dt><dd id="mouse-last">-</dd></div>
+                  <div class="status-row"><dt>Scroll delta</dt><dd id="mouse-delta">-</dd></div>
+                  <div class="status-row"><dt>Pointer in area</dt><dd id="mouse-pointer-state">No</dd></div>
+                </dl>
+                <p class="panel-note">Mouse events and the temporary movement trail are handled locally. Nothing is recorded or sent anywhere.</p>
+              </div>
+              <div class="panel">
+                <div class="panel-header"><div><p class="panel-eyebrow">Guide</p><h3 class="panel-title">How to use</h3></div></div>
+                <ol class="guide-list">
+                  <li>Click "Start listening".</li>
+                  <li>Click left, middle, right, and double-click in the area.</li>
+                  <li>Scroll up and down; move the pointer to see the local trail.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- තිර පරීක්ෂණ පිටුව -->
+        <section class="page" id="page-screen" data-page="screen">
+          <div class="page-header">
+            <p class="eyebrow">Diagnostic</p>
+            <h2 class="page-headline">Screen test</h2>
+            <p class="page-lead">Look for dead pixels, color banding, and brightness uniformity issues.</p>
+          </div>
+          <div class="test-layout">
+            <div class="panel test-workspace">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-eyebrow">Workspace</p>
+                  <h3 class="panel-title">Color panels</h3>
+                </div>
+                <span class="status-pill status-pill-neutral" id="screen-status-pill"><span class="status-pill-dot" aria-hidden="true"></span><span id="screen-status-text">Not started</span></span>
+              </div>
+              <div class="screen-workspace">
+                <div class="screen-swatches" aria-hidden="true">
+                  <span class="swatch swatch-white"></span>
+                  <span class="swatch swatch-red"></span>
+                  <span class="swatch swatch-green"></span>
+                  <span class="swatch swatch-blue"></span>
+                  <span class="swatch swatch-black"></span>
+                </div>
+                <p class="test-placeholder-title">Full-screen pattern test</p>
+                <p class="test-placeholder-text">Step through solid colors, grayscale levels, and gradients to spot dead pixels, banding, and uneven brightness. This is a manual visual check — no display data is recorded.</p>
+                <div class="screen-mode-group" role="group" aria-label="Test pattern mode">
+                  <button class="btn btn-secondary is-selected" type="button" data-screen-mode="solid" aria-pressed="true">Solid colors</button>
+                  <button class="btn btn-secondary" type="button" data-screen-mode="gradient" aria-pressed="false">Gradient / banding</button>
+                  <button class="btn btn-secondary" type="button" data-screen-mode="gray" aria-pressed="false">Grayscale steps</button>
+                </div>
+                <div class="screen-quick-jump" role="group" aria-label="Quick color jump">
+                  <span class="field-label">Quick jump</span>
+                  <button class="screen-jump-btn screen-jump-white" type="button" data-screen-jump="0" aria-label="Jump to white">White</button>
+                  <button class="screen-jump-btn screen-jump-black" type="button" data-screen-jump="1" aria-label="Jump to black">Black</button>
+                  <button class="screen-jump-btn screen-jump-red" type="button" data-screen-jump="2" aria-label="Jump to red">Red</button>
+                  <button class="screen-jump-btn screen-jump-green" type="button" data-screen-jump="3" aria-label="Jump to green">Green</button>
+                  <button class="screen-jump-btn screen-jump-blue" type="button" data-screen-jump="4" aria-label="Jump to blue">Blue</button>
+                  <button class="screen-jump-btn screen-jump-gray" type="button" data-screen-jump="8" aria-label="Jump to mid gray">50% Gray</button>
+                </div>
+                <div class="screen-actions">
+                  <button class="btn btn-primary" type="button" id="screen-start-btn">Start screen test</button>
+                  <button class="btn btn-secondary" type="button" id="screen-fullscreen-btn" aria-pressed="false">Use fullscreen API: Off</button>
+                </div>
+              </div>
+            </div>
+            <div class="test-side">
+              <div class="panel">
+                <div class="panel-header"><div><p class="panel-eyebrow">Status</p><h3 class="panel-title">Session</h3></div></div>
+                <dl class="status-list">
+                  <div class="status-row"><dt>Test state</dt><dd id="screen-state">Not started</dd></div>
+                  <div class="status-row"><dt>Pattern</dt><dd id="screen-current">-</dd></div>
+                  <div class="status-row"><dt>Mode</dt><dd id="screen-mode">Solid colors</dd></div>
+                  <div class="status-row"><dt>Display</dt><dd id="screen-test-display">-</dd></div>
+                </dl>
+                <p class="panel-note">This is a manual visual check. No display data is recorded or uploaded.</p>
+              </div>
+              <div class="panel">
+                <div class="panel-header"><div><p class="panel-eyebrow">Guide</p><h3 class="panel-title">How to use</h3></div></div>
+                <ol class="guide-list">
+                  <li>Clean your screen gently before checking.</li>
+                  <li>Choose a pattern mode or quick-jump color, then start the test.</li>
+                  <li>Step with click, Space, or arrow keys; look for stuck pixels, banding, or uneven brightness. Esc exits.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <div class="screen-overlay" id="screen-overlay" aria-hidden="true">
+            <div class="screen-overlay-ui">
+              <p class="screen-overlay-label" id="screen-overlay-label">White</p>
+              <p class="screen-overlay-hint" id="screen-overlay-hint"></p>
+              <button class="btn btn-secondary screen-overlay-exit" type="button" data-screen-exit>Exit (Esc)</button>
+            </div>
+          </div>
+        </section>
+        <!-- කැමරා පරීක්ෂණ පිටුව -->
+        <section class="page" id="page-camera" data-page="camera">
+          <div class="page-header">
+            <p class="eyebrow">Diagnostic</p>
+            <h2 class="page-headline">Camera test</h2>
+            <p class="page-lead">Preview your camera and confirm the image looks right. The feed stays on your device.</p>
+          </div>
+          <div class="test-layout">
+            <div class="panel test-workspace">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-eyebrow">Workspace</p>
+                  <h3 class="panel-title">Camera preview</h3>
+                </div>
+                <span class="status-pill status-pill-neutral" id="camera-status-pill"><span class="status-pill-dot" aria-hidden="true"></span><span id="camera-status-text">Permission not requested</span></span>
+              </div>
+              <div class="media-workspace">
+                <div class="media-frame" id="camera-frame">
+                  <video class="media-video" id="camera-video" autoplay playsinline muted></video>
+                  <div class="media-placeholder" id="camera-placeholder">
+                    <div class="test-placeholder-icon" aria-hidden="true"><i data-lucide="camera"></i></div>
+                    <p class="test-placeholder-title">Camera preview will appear here</p>
+                    <p class="test-placeholder-text">Your browser will ask for camera permission when you start. The video is shown locally and is never recorded or uploaded.</p>
+                  </div>
+                </div>
+                <div class="media-options">
+                  <div class="field-group">
+                    <label class="field-label" for="camera-device-select">Camera device</label>
+                    <select class="select" id="camera-device-select" disabled>
+                      <option value="">Default camera</option>
+                    </select>
+                  </div>
+                  <label class="toggle-inline" for="camera-mirror-toggle">
+                    <input type="checkbox" id="camera-mirror-toggle">
+                    <span>Mirror preview</span>
+                  </label>
+                </div>
+                <div class="media-actions">
+                  <button class="btn btn-primary" type="button" id="camera-start-btn">Start camera</button>
+                  <button class="btn btn-secondary" type="button" id="camera-stop-btn" disabled>Stop</button>
+                </div>
+                <p class="media-message" id="camera-message" aria-live="polite">Permission is requested only when you start the test.</p>
+              </div>
+            </div>
+            <div class="test-side">
+              <div class="panel">
+                <div class="panel-header"><div><p class="panel-eyebrow">Status</p><h3 class="panel-title">Session</h3></div></div>
+                <dl class="status-list">
+                  <div class="status-row"><dt>Test state</dt><dd id="camera-state">Not started</dd></div>
+                  <div class="status-row"><dt>Permission</dt><dd id="camera-permission">Not requested</dd></div>
+                  <div class="status-row"><dt>Device status</dt><dd id="camera-device-status">Released</dd></div>
+                  <div class="status-row"><dt>Device</dt><dd id="camera-device">-</dd></div>
+                  <div class="status-row"><dt>Resolution</dt><dd id="camera-resolution">-</dd></div>
+                  <div class="status-row"><dt>Frame rate</dt><dd id="camera-fps">-</dd></div>
+                </dl>
+                <p class="panel-note">No camera access is requested until you click Start. The feed stays on this device.</p>
+              </div>
+              <div class="panel">
+                <div class="panel-header"><div><p class="panel-eyebrow">Guide</p><h3 class="panel-title">How to use</h3></div></div>
+                <ol class="guide-list">
+                  <li>Start the test and allow camera access.</li>
+                  <li>Switch cameras (if available), toggle mirroring, and check framing and color.</li>
+                  <li>Stop the test to release the camera; device status confirms release.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- මයික්‍රෆෝන පරීක්ෂණ පිටුව -->
+        <section class="page" id="page-microphone" data-page="microphone">
+          <div class="page-header">
+            <p class="eyebrow">Diagnostic</p>
+            <h2 class="page-headline">Microphone test</h2>
+            <p class="page-lead">Confirm your microphone is picking up sound. Audio is analyzed locally and never recorded.</p>
+          </div>
+          <div class="test-layout">
+            <div class="panel test-workspace">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-eyebrow">Workspace</p>
+                  <h3 class="panel-title">Input level</h3>
+                </div>
+                <span class="status-pill status-pill-neutral" id="mic-status-pill"><span class="status-pill-dot" aria-hidden="true"></span><span id="mic-status-text">Permission not requested</span></span>
+              </div>
+              <div class="media-workspace">
+                <div class="field-group">
+                  <label class="field-label" for="mic-device-select">Microphone device</label>
+                  <select class="select" id="mic-device-select" disabled>
+                    <option value="">Default microphone</option>
+                  </select>
+                </div>
+                <div class="mic-meter" aria-label="Microphone level meter">
+                  <div class="mic-meter-bar" id="mic-meter-bar"></div>
+                  <div class="mic-meter-peak" id="mic-meter-peak" aria-hidden="true"></div>
+                </div>
+                <div class="mic-telemetry">
+                  <p class="mic-level-text" id="mic-level-text">Level: 0%</p>
+                  <p class="mic-level-text" id="mic-peak-text">Peak: 0%</p>
+                </div>
+                <canvas class="mic-waveform" id="mic-waveform" width="600" height="90" aria-hidden="true"></canvas>
+                <p class="mic-signal-hint" id="mic-signal-hint" hidden>No signal detected yet. Speak closer, check the selected input, or raise system input volume.</p>
+                <div class="media-actions">
+                  <button class="btn btn-primary" type="button" id="mic-start-btn">Start microphone</button>
+                  <button class="btn btn-secondary" type="button" id="mic-stop-btn" disabled>Stop</button>
+                </div>
+                <p class="media-message" id="mic-message" aria-live="polite">Permission is requested only when you start the test. Audio is not recorded.</p>
+              </div>
+            </div>
+            <div class="test-side">
+              <div class="panel">
+                <div class="panel-header"><div><p class="panel-eyebrow">Status</p><h3 class="panel-title">Session</h3></div></div>
+                <dl class="status-list">
+                  <div class="status-row"><dt>Test state</dt><dd id="mic-state">Not started</dd></div>
+                  <div class="status-row"><dt>Permission</dt><dd id="mic-permission">Not requested</dd></div>
+                  <div class="status-row"><dt>Device status</dt><dd id="mic-device-status">Released</dd></div>
+                  <div class="status-row"><dt>Device</dt><dd id="mic-device">-</dd></div>
+                  <div class="status-row"><dt>Signal</dt><dd id="mic-signal">Idle</dd></div>
+                </dl>
+                <p class="panel-note">No microphone access is requested until you click Start. Audio stays on this device.</p>
+              </div>
+              <div class="panel">
+                <div class="panel-header"><div><p class="panel-eyebrow">Guide</p><h3 class="panel-title">How to use</h3></div></div>
+                <ol class="guide-list">
+                  <li>Start the test and allow microphone access.</li>
+                  <li>Speak or clap and watch the level, peak hold, and waveform.</li>
+                  <li>Stop the test to release the microphone.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ස්පීකර් පරීක්ෂණ පිටුව -->
+        <section class="page" id="page-speaker" data-page="speaker">
+          <div class="page-header">
+            <p class="eyebrow">Diagnostic</p>
+            <h2 class="page-headline">Speaker test</h2>
+            <p class="page-lead">Play test tones to confirm your speakers and channels are working.</p>
+          </div>
+          <div class="test-layout">
+            <div class="panel test-workspace">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-eyebrow">Workspace</p>
+                  <h3 class="panel-title">Sound output</h3>
+                </div>
+                <span class="status-pill status-pill-neutral" id="speaker-status-pill"><span class="status-pill-dot" aria-hidden="true"></span><span id="speaker-status-text">Not started</span></span>
+              </div>
+              <div class="media-workspace">
+                <p class="speaker-warning" role="note">Start at a low system volume. Tones play only after you click; Stop halts playback immediately.</p>
+                <div class="speaker-controls">
+                  <button class="btn btn-secondary" type="button" id="speaker-left-btn">Play left</button>
+                  <button class="btn btn-primary" type="button" id="speaker-both-btn">Play both</button>
+                  <button class="btn btn-secondary" type="button" id="speaker-right-btn">Play right</button>
+                </div>
+                <div class="speaker-controls speaker-controls-secondary">
+                  <button class="btn btn-secondary" type="button" data-speaker-freq="220">220 Hz</button>
+                  <button class="btn btn-secondary" type="button" data-speaker-freq="440">440 Hz</button>
+                  <button class="btn btn-secondary" type="button" data-speaker-freq="880">880 Hz</button>
+                  <button class="btn btn-secondary" type="button" id="speaker-sweep-btn">Run frequency sweep</button>
+                  <button class="btn btn-secondary" type="button" id="speaker-stop-btn">Stop sound</button>
+                </div>
+                <p class="media-message" id="speaker-message" aria-live="polite">No sound plays automatically. Use the buttons to play a short tone.</p>
+              </div>
+            </div>
+            <div class="test-side">
+              <div class="panel">
+                <div class="panel-header"><div><p class="panel-eyebrow">Status</p><h3 class="panel-title">Session</h3></div></div>
+                <dl class="status-list">
+                  <div class="status-row"><dt>Test state</dt><dd id="speaker-state">Not started</dd></div>
+                  <div class="status-row"><dt>Output</dt><dd>Default device</dd></div>
+                  <div class="status-row"><dt>Last tone</dt><dd id="speaker-last">-</dd></div>
+                  <div class="status-row"><dt>Sweep step</dt><dd id="speaker-sweep-step">-</dd></div>
+                </dl>
+                <p class="panel-note">Tones are generated locally in your browser. No audio is uploaded.</p>
+              </div>
+              <div class="panel">
+                <div class="panel-header"><div><p class="panel-eyebrow">Guide</p><h3 class="panel-title">How to use</h3></div></div>
+                <ol class="guide-list">
+                  <li>Set your system volume to a comfortable, low level.</li>
+                  <li>Play left, right, and both channels; confirm balance.</li>
+                  <li>Try individual frequencies or the gentle frequency sweep.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ගේම්පෑඩ් පරීක්ෂණ පිටුව -->
+        <section class="page" id="page-gamepad" data-page="gamepad">
+          <div class="page-header">
+            <p class="eyebrow">Diagnostic</p>
+            <h2 class="page-headline">Gamepad test</h2>
+            <p class="page-lead">Connect a controller and check buttons, sticks, and triggers.</p>
+          </div>
+          <div class="test-layout">
+            <div class="panel test-workspace">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-eyebrow">Workspace</p>
+                  <h3 class="panel-title">Controller input</h3>
+                </div>
+                <span class="status-pill status-pill-neutral" id="gamepad-status-pill"><span class="status-pill-dot" aria-hidden="true"></span><span id="gamepad-status-text">Waiting for controller</span></span>
+              </div>
+              <div class="gamepad-workspace">
+                <div class="gamepad-toolbar">
+                  <button class="btn btn-primary" type="button" id="gamepad-start-btn">Start listening</button>
+                  <button class="btn btn-secondary" type="button" id="gamepad-stop-btn" disabled>Stop</button>
+                </div>
+                <div class="gamepad-options">
+                  <div class="field-group">
+                    <label class="field-label" for="gamepad-select">Controller</label>
+                    <select class="select" id="gamepad-select" disabled>
+                      <option value="0">Default controller</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="gamepad-deadzone">Axis deadzone: <span id="gamepad-deadzone-value">0.15</span></label>
+                    <input class="range" type="range" id="gamepad-deadzone" min="0" max="0.4" step="0.05" value="0.15">
+                  </div>
+                </div>
+                <p class="media-message" id="gamepad-message">Connect a controller and press any button. Input is read locally.</p>
+                <div class="gamepad-visual" id="gamepad-visual" aria-label="Stick and trigger visualization">
+                  <div class="gamepad-stick" id="gamepad-stick-left">
+                    <p class="panel-eyebrow">Left stick</p>
+                    <div class="stick-pad"><span class="stick-dot" id="gamepad-stick-left-dot"></span></div>
+                    <p class="stick-coords" id="gamepad-stick-left-coords">0.00, 0.00</p>
+                  </div>
+                  <div class="gamepad-stick" id="gamepad-stick-right">
+                    <p class="panel-eyebrow">Right stick</p>
+                    <div class="stick-pad"><span class="stick-dot" id="gamepad-stick-right-dot"></span></div>
+                    <p class="stick-coords" id="gamepad-stick-right-coords">0.00, 0.00</p>
+                  </div>
+                  <div class="gamepad-triggers">
+                    <p class="panel-eyebrow">Triggers</p>
+                    <div class="trigger-row"><span>LT / L2</span><div class="trigger-track"><div class="trigger-fill" id="gamepad-trigger-left"></div></div><span id="gamepad-trigger-left-val">0.00</span></div>
+                    <div class="trigger-row"><span>RT / R2</span><div class="trigger-track"><div class="trigger-fill" id="gamepad-trigger-right"></div></div><span id="gamepad-trigger-right-val">0.00</span></div>
+                    <p class="panel-note">Axes inside the deadzone are treated as centered.</p>
+                  </div>
+                </div>
+                <div class="gamepad-readout">
+                  <div class="gamepad-readout-block">
+                    <p class="panel-eyebrow">Buttons (standard map)</p>
+                    <div class="gamepad-buttons" id="gamepad-buttons"></div>
+                  </div>
+                  <div class="gamepad-readout-block">
+                    <p class="panel-eyebrow">Axes</p>
+                    <pre class="gamepad-axes" id="gamepad-axes">No data</pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="test-side">
+              <div class="panel">
+                <div class="panel-header"><div><p class="panel-eyebrow">Status</p><h3 class="panel-title">Session</h3></div></div>
+                <dl class="status-list">
+                  <div class="status-row"><dt>Test state</dt><dd id="gamepad-state">Waiting</dd></div>
+                  <div class="status-row"><dt>Controllers</dt><dd id="gamepad-controllers">None detected</dd></div>
+                  <div class="status-row"><dt>API support</dt><dd id="gamepad-support">Checking...</dd></div>
+                </dl>
+                <p class="panel-note">Controller input is read locally using the Gamepad API.</p>
+              </div>
+              <div class="panel">
+                <div class="panel-header"><div><p class="panel-eyebrow">Guide</p><h3 class="panel-title">How to use</h3></div></div>
+                <ol class="guide-list">
+                  <li>Connect your controller by USB or Bluetooth.</li>
+                  <li>Click "Start listening", then press any button to wake it up.</li>
+                  <li>Move sticks and triggers; adjust deadzone if needed.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- පද්ධති තොරතුරු පිටුව -->
+        <section class="page" id="page-system-info" data-page="system-info">
+          <div class="page-header">
+            <p class="eyebrow">System</p>
+            <h2 class="page-headline">System information</h2>
+            <p class="page-lead">Details reported by your browser about this device and session. These values are not uploaded.</p>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-eyebrow">Browser report</p>
+                <h3 class="panel-title">Environment</h3>
+              </div>
+              <span class="status-pill status-pill-neutral"><span class="status-pill-dot" aria-hidden="true"></span>Live from browser</span>
+            </div>
+            <dl class="info-grid">
+              <div class="info-item"><dt>Platform</dt><dd id="info-platform">—</dd></div>
+              <div class="info-item"><dt>Browser</dt><dd id="info-browser">—</dd></div>
+              <div class="info-item"><dt>User agent</dt><dd id="info-user-agent" class="info-value-mono">—</dd></div>
+              <div class="info-item"><dt>Screen resolution</dt><dd id="info-screen">—</dd></div>
+              <div class="info-item"><dt>Viewport size</dt><dd id="info-viewport">—</dd></div>
+              <div class="info-item"><dt>Color depth</dt><dd id="info-color-depth">—</dd></div>
+              <div class="info-item"><dt>Pixel ratio</dt><dd id="info-pixel-ratio">—</dd></div>
+              <div class="info-item"><dt>CPU threads</dt><dd id="info-cpu">—</dd></div>
+              <div class="info-item"><dt>Device memory</dt><dd id="info-memory">—</dd></div>
+              <div class="info-item"><dt>Touch support</dt><dd id="info-touch">—</dd></div>
+              <div class="info-item"><dt>Online status</dt><dd id="info-online">—</dd></div>
+              <div class="info-item"><dt>Cookies enabled</dt><dd id="info-cookies">—</dd></div>
+              <div class="info-item"><dt>Preferred language</dt><dd id="info-language">—</dd></div>
+              <div class="info-item"><dt>Connection</dt><dd id="info-connection">—</dd></div>
+            </dl>
+            <p class="device-note">
+              <i data-lucide="info" aria-hidden="true"></i>
+              <span>Some values depend on browser privacy settings and may be approximate or unavailable.</span>
+            </p>
+          </div>
+        </section>
+
+        <!-- සැකසුම් පිටුව -->
+        <section class="page" id="page-settings" data-page="settings">
+          <div class="page-header">
+            <p class="eyebrow">System</p>
+            <h2 class="page-headline">Settings</h2>
+            <p class="page-lead">Adjust how TestKIT looks. More options will arrive as tests are added.</p>
+          </div>
+          <div class="settings-layout">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-eyebrow">Appearance</p>
+                  <h3 class="panel-title">Theme</h3>
+                </div>
+              </div>
+              <p class="setting-description">Choose the interface theme. Your choice is saved on this device.</p>
+              <div class="theme-options" role="radiogroup" aria-label="Theme">
+                <label class="theme-option">
+                  <input type="radio" name="theme" value="system" id="theme-system">
+                  <span class="theme-option-body">
+                    <span class="theme-option-icon" aria-hidden="true"><i data-lucide="monitor-smartphone"></i></span>
+                    <span class="theme-option-text">
+                      <span class="theme-option-title">System</span>
+                      <span class="theme-option-desc">Match your device setting</span>
+                    </span>
+                  </span>
+                </label>
+                <label class="theme-option">
+                  <input type="radio" name="theme" value="dark" id="theme-dark">
+                  <span class="theme-option-body">
+                    <span class="theme-option-icon" aria-hidden="true"><i data-lucide="moon"></i></span>
+                    <span class="theme-option-text">
+                      <span class="theme-option-title">Dark</span>
+                      <span class="theme-option-desc">Low-light, instrument-panel look</span>
+                    </span>
+                  </span>
+                </label>
+                <label class="theme-option">
+                  <input type="radio" name="theme" value="light" id="theme-light">
+                  <span class="theme-option-body">
+                    <span class="theme-option-icon" aria-hidden="true"><i data-lucide="sun"></i></span>
+                    <span class="theme-option-text">
+                      <span class="theme-option-title">Light</span>
+                      <span class="theme-option-desc">Bright, clean workspace</span>
+                    </span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-eyebrow">About</p>
+                  <h3 class="panel-title">TestKIT</h3>
+                </div>
+                <span class="version-badge">v0.3.0</span>
+              </div>
+              <dl class="about-list">
+                <div class="about-row"><dt>Version</dt><dd>0.3.0 (Sprint 3D)</dd></div>
+                <div class="about-row"><dt>License</dt><dd>MIT</dd></div>
+                <div class="about-row"><dt>Platform</dt><dd>Static web app (HTML, CSS, JavaScript)</dd></div>
+                <div class="about-row"><dt>Privacy</dt><dd>All checks run locally in your browser</dd></div>
+              </dl>
+              <p class="panel-note">TestKIT is an open-source hardware diagnostic tool. No account required.</p>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-eyebrow">Navigation</p>
+                  <h3 class="panel-title">Keyboard shortcuts</h3>
+                </div>
+              </div>
+              <dl class="about-list">
+                <div class="about-row"><dt>Command menu</dt><dd><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>K</kbd></dd></div>
+                <div class="about-row"><dt>Move selection</dt><dd><kbd>↑</kbd> <kbd>↓</kbd></dd></div>
+                <div class="about-row"><dt>Run command</dt><dd><kbd>Enter</kbd></dd></div>
+                <div class="about-row"><dt>Close dialog</dt><dd><kbd>Esc</kbd></dd></div>
+                <div class="about-row"><dt>Stay inside dialog</dt><dd><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></dd></div>
+              </dl>
+              <p class="panel-note">Shortcuts never override browser or system combinations with Ctrl, Alt, or Meta.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- පහළ footer: බ්‍රෑන්ඩ් සහ සමාජ සබැඳි -->
+      <footer class="app-footer" aria-label="Site footer">
+        <div class="footer-brand">
+          <p class="footer-copy">&copy; 2027 TestKIT <span class="footer-sep" aria-hidden="true">&middot;</span> <span class="footer-powered">Powered by <a class="footer-author-link" href="https://github.com/MrNadun" target="_blank" rel="noopener noreferrer">MrNadun</a></span></p>
+          <p class="footer-note">Open-source hardware diagnostics. Runs locally in your browser.</p>
+        </div>
+        <div class="footer-actions" aria-label="Social links">
+          <a class="footer-icon-link" href="https://github.com/MrNadun/TestKIT" target="_blank" rel="noopener noreferrer" aria-label="TestKIT on GitHub" title="GitHub">
+            <svg class="footer-icon-svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="currentColor">
+              <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.53-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11.05 11.05 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/>
+            </svg>
+            <span class="footer-icon-label">GitHub</span>
+          </a>
+          <a class="footer-icon-link" href="https://wa.me/+94760405102" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="WhatsApp">
+            <svg class="footer-icon-svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="currentColor">
+              <path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.4 0 .02 5.38.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.15-1.6A11.95 11.95 0 0 0 12.01 24h.01c6.61 0 11.99-5.38 11.99-12 0-3.2-1.25-6.21-3.49-8.52ZM12.02 21.8h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.65.95.97-3.56-.24-.37a9.86 9.86 0 0 1-1.52-5.23c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.9-9.97 9.9Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+            </svg>
+            <span class="footer-icon-label">WhatsApp</span>
+          </a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- සෙවීම්/විධාන පලකය (Sprint 3D: focus trap + ඉක්මන් ක්‍රියා) -->
+  <div class="command-palette" id="command-palette" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="command-palette-title">
+    <div class="command-palette-backdrop" id="command-palette-backdrop"></div>
+    <div class="command-palette-panel">
+      <div class="command-palette-header">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <input class="command-palette-input" id="command-palette-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="command-palette-list" aria-label="Search tools and commands" placeholder="Search tools or run a command..." autocomplete="off" spellcheck="false">
+        <button class="command-palette-close" id="command-palette-close" type="button" aria-label="Close command menu">Esc</button>
+      </div>
+      <div class="command-palette-body">
+        <p class="command-palette-empty" id="command-palette-title" role="status">Type to filter tools and commands.</p>
+        <ul class="command-palette-list" id="command-palette-list" role="listbox" aria-label="Commands"></ul>
+      </div>
+      <div class="command-palette-footer" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>↵</kbd> Run</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="visually-hidden" id="app-live-status" role="status" aria-live="polite"></p>
+
+  <!-- අයිකන පුස්තකාලය (පිටත සම්පත; අසමත් වුවත් යෙදුම ක්‍රියාත්මක වේ) -->
+  <script async src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <!-- ප්‍රධාන යෙදුම් ස්ක්‍රිප්ට් එක -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

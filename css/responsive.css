@@ -1,0 +1,210 @@
+﻿/* ============================================
+   TestKIT ප්‍රතිචාරාත්මක ශෛලිය (Responsive)
+   ============================================ */
+
+/* විශාල තිර */
+@media (max-width: 1280px) {
+  .test-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+}
+
+/* මධ්‍යම තිර / ලැප්ටොප් */
+@media (max-width: 1080px) {
+  .dashboard-grid,
+  .dashboard-grid-secondary,
+  .test-layout,
+  .settings-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .search-trigger {
+    min-width: 180px;
+  }
+}
+
+/* ටැබ්ලට් */
+@media (max-width: 920px) {
+  .test-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .device-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-item:nth-child(odd) {
+    padding-right: 0;
+  }
+
+  .info-item:nth-child(even) {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .search-trigger-text,
+  .search-trigger-kbd {
+    display: none;
+  }
+
+  .search-trigger {
+    min-width: 40px;
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .search-trigger-wrap {
+    margin-right: 0;
+  }
+
+  .topbar-privacy span {
+    display: none;
+  }
+
+  .topbar-privacy {
+    padding: 8px;
+  }
+}
+
+/* මොබයිල් */
+@media (max-width: 720px) {
+  :root {
+    --topbar-height: 64px;
+  }
+
+  /* පැති තීරුව මොබයිල් drawer එකක් ලෙස */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    height: auto;
+    transform: translateX(-100%);
+    box-shadow: none;
+    width: min(300px, calc(100vw - 24px));
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .sidebar-collapse-btn {
+    display: none;
+  }
+
+  .topbar {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .main-content {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .app-footer {
+    padding: var(--space-4);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .page-title {
+    font-size: 1.2rem;
+  }
+
+  .breadcrumb {
+    display: none;
+  }
+
+  .page-headline {
+    font-size: 1.75rem;
+  }
+
+  .page-lead {
+    font-size: var(--text-base);
+  }
+
+  .panel {
+    padding: var(--space-5);
+  }
+
+  .test-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .device-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .device-platform {
+    font-size: 1.375rem;
+  }
+
+  .test-placeholder {
+    padding: var(--space-6) var(--space-4);
+    min-height: 240px;
+  }
+
+  .command-palette {
+    padding: var(--space-6) var(--space-3) var(--space-3);
+  }
+
+  .command-palette-footer {
+    gap: var(--space-3);
+  }
+
+  .activity-side {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2);
+  }
+}
+
+/* කුඩා මොබයිල් */
+@media (max-width: 420px) {
+  .device-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar-right {
+    gap: var(--space-1);
+  }
+
+  .page-header,
+  .page-intro {
+    margin-bottom: var(--space-6);
+  }
+
+  .section-block {
+    margin-top: var(--space-7);
+  }
+}
+
+/* අඩු චලන කැමැත්ත */
+@media (prefers-reduced-motion: reduce) {
+  .test-card:hover {
+    transform: none;
+  }
+
+  .test-card:hover .test-card-cta svg,
+  .quick-access-item:hover .quick-access-arrow {
+    transform: none;
+  }
+
+  .page {
+    animation: none;
+  }
+}
